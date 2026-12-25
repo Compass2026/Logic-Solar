@@ -329,7 +329,6 @@ const PARTNERS: Array<{ type: 'img'; src: string; name: string; height: number; 
   { type: 'img',  src: '/images/logos/franklinwh.png',   name: 'FranklinWH',           height: 48, maxWidth: 280 },
   { type: 'img',  src: '/images/logos/enphase.svg',      name: 'Enphase',              height: 58, maxWidth: 180 },
   { type: 'img',  src: '/images/logos/opensolar.svg',    name: 'OpenSolar',            height: 58 },
-  { type: 'img',  src: '/images/logos/sungage.png',      name: 'Sungage Financial',    height: 58 },
   { type: 'img',  src: '/images/logos/enfin.png',        name: 'EnFin',                height: 58 },
   { type: 'img',  src: '/images/logos/aurorasolar.svg',  name: 'Aurora',               height: 58, maxWidth: 180 },
   { type: 'img',  src: '/images/logos/bbb.svg',          name: 'BBB Accredited',       height: 70 },
