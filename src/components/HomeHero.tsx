@@ -330,14 +330,14 @@ const PARTNERS: Array<{ type: 'img'; src: string; name: string; height: number; 
   { type: 'img',  src: '/images/logos/enphase.svg',      name: 'Enphase',              height: 58, maxWidth: 180 },
   { type: 'img',  src: '/images/logos/opensolar.svg',    name: 'OpenSolar',            height: 58 },
   { type: 'img',  src: '/images/logos/enfin.png',        name: 'EnFin',                height: 58 },
+  { type: 'img',  src: '/images/logos/palmetto.png',     name: 'Palmetto',             height: 58, maxWidth: 180 },
+  { type: 'img',  src: '/images/logos/concert-finance.png', name: 'Concert Finance',   height: 58, maxWidth: 202 },
   { type: 'img',  src: '/images/logos/aurorasolar.svg',  name: 'Aurora',               height: 58, maxWidth: 180 },
   { type: 'img',  src: '/images/logos/bbb.svg',          name: 'BBB Accredited',       height: 70 },
   { type: 'img',  src: '/images/logos/silfab.svg',       name: 'Silfab Solar',         height: 58 },
   { type: 'img',  src: '/images/logos/ironridge.svg',    name: 'IronRidge',            height: 58, maxWidth: 240 },
   { type: 'img',  src: '/images/logos/sunmodo.png',      name: 'SunModo',              height: 58 },
   { type: 'img',  src: '/images/logos/qcells.svg',       name: 'Qcells',               height: 58 },
-  // Concert Finance temporarily removed — awaiting clean transparent logo
-  // { type: 'img',  src: '/images/logos/concert-finance.png', name: 'Concert Finance',   height: 58 },
   { type: 'img',  src: '/images/logos/climatefirst.svg', name: 'Climate First',        height: 58, maxWidth: 180 },
 ];
 
