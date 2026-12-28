@@ -101,6 +101,7 @@ export async function handleLead(body, { key, fetchImpl = fetch, wait = sleep, l
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Lead-Mode', INTAKE_TEST_MODE ? 'test' : 'live');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, error: 'method_not_allowed' });
