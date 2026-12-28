@@ -96,7 +96,7 @@ export const Terms = () => {
     {
       title: "15. Contact Us",
       icon: HelpCircle,
-      content: "If you have any questions or concerns about these Terms of Service, please contact us: Logic Solar LLC, 836 Elk Lane, Bonner Springs, KS 66012. Phone: (816) 300-5781. Email: sales@logic-solar.com"
+      content: "If you have any questions or concerns about these Terms of Service, please contact us: Logic Solar LLC, 7300 W 110th St, Plaza 1, 7th Floor, Overland Park, KS 66210. Phone: (816) 300-5781. Email: sales@logic-solar.com"
     }
   ];
 
