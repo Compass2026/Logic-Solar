@@ -2,13 +2,14 @@
 // sends it, server-side only, to Logic's intake endpoint with the key from
 // LOGIC_INTAKE_KEY (docs/lead-intake.md). The key never reaches the browser.
 import { createHash } from 'node:crypto';
-import { validateLead, buildIntakeBody, INTAKE_FIELD_TO_LEAD } from '../src/lib/lead-core.js';
+import { validateLead, requiredFields, buildIntakeBody, INTAKE_FIELD_TO_LEAD } from '../src/lib/lead-core.js';
 
 export const INTAKE_URL = 'https://logic-portal.com/api/lead-intake/site';
 
-// Live: real leads, no "test": true. Set back to true only to test against
-// Logic's intake without saving (answers carry a "would" summary instead).
-export const INTAKE_TEST_MODE = false;
+// Live on the real site: real leads, no "test": true. Vercel previews send
+// test submissions, which Logic checks but never saves (answers carry a
+// "would" summary instead), so trying a form on a preview creates no lead.
+export const INTAKE_TEST_MODE = process.env.VERCEL_ENV === 'preview';
 
 export const config = { maxDuration: 30 };
 
@@ -56,7 +57,7 @@ export async function handleLead(body, { key, fetchImpl = fetch, wait = sleep, l
   // Honeypot: a field people never see. Bots that fill it get a quiet success.
   if (typeof body.company === 'string' && body.company.trim()) return { status: 200, json: { ok: true } };
 
-  const errors = validateLead(body);
+  const errors = validateLead(body, requiredFields(body.form));
   if (Object.keys(errors).length) return { status: 400, json: { ok: false, errors } };
 
   if (!key) {
@@ -73,7 +74,7 @@ export async function handleLead(body, { key, fetchImpl = fetch, wait = sleep, l
   }
 
   if (answer.status === 200 && answer.json && answer.json.ok === true) {
-    if (test) log.info('[lead] test submission accepted', { submission_id: intakeBody.submission_id, would: answer.json.would });
+    if (test) log.info('[lead] test submission accepted', { submission_id: intakeBody.submission_id, would: JSON.stringify(answer.json.would) });
     return { status: 200, json: { ok: true, test } };
   }
 
@@ -100,6 +101,7 @@ export async function handleLead(body, { key, fetchImpl = fetch, wait = sleep, l
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Lead-Mode', INTAKE_TEST_MODE ? 'test' : 'live');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, error: 'method_not_allowed' });

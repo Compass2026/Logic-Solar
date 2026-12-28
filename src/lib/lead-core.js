@@ -16,6 +16,15 @@ export const CONTACT_OPTIONS = ['Text', 'Phone call'];
 
 export const ATTRIBUTION_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
 
+// What each form asks for. A form's lead is checked against its own list only;
+// anything else (including no form name) gets the homepage funnel's full list.
+const ALWAYS_REQUIRED = ['firstName', 'lastName', 'phone', 'consent', 'consentAt', 'submissionId'];
+export const FORM_FIELDS = {
+  'solar-landing': [...ALWAYS_REQUIRED, 'street'],
+  wichita: [...ALWAYS_REQUIRED, 'email', 'street'],
+};
+export const requiredFields = (form) => (Object.hasOwn(FORM_FIELDS, String(form)) ? FORM_FIELDS[form] : null);
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export const US_STATES = [
@@ -23,6 +32,12 @@ export const US_STATES = [
   'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD',
   'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY',
 ];
+
+// "Pat Lee Smith" -> first "Pat", last "Lee Smith", for forms with one name box.
+export const splitName = (v) => {
+  const [firstName = '', ...rest] = str(v).split(/\s+/);
+  return { firstName, lastName: rest.join(' ') };
+};
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
@@ -89,6 +104,7 @@ export function buildIntakeBody(lead, { test = true } = {}) {
     contact_preference: lead.contactPreference === 'Text' ? 'text' : lead.contactPreference === 'Phone call' ? 'call' : '',
     consent: { agreed: true, text: CONSENT_TEXT, at: new Date(lead.consentAt).toISOString() },
     page_url: str(lead.pageUrl).slice(0, 500),
+    notes: str(lead.notes).slice(0, 1000),
   };
   const attribution = lead.attribution && typeof lead.attribution === 'object' ? lead.attribution : {};
   for (const key of ATTRIBUTION_KEYS) body[key] = str(attribution[key]).slice(0, 300);

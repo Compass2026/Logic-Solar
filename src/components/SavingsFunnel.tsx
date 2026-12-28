@@ -5,7 +5,7 @@ import {
   CONSENT_TEXT, CONTACT_OPTIONS, CREDIT_OPTIONS, HOMEOWNER_OPTIONS, SHADE_OPTIONS, US_STATES, formatPhone, validateLead,
 } from '../lib/lead-core.js';
 import { siteData } from '../data/siteData';
-import { readAttribution } from '../lib/attribution';
+import { newSubmissionId, submitLead, track } from '../lib/submit-lead';
 
 /*
  * Homepage lead funnel: an electric-bill slider with a live utility-cost
@@ -33,15 +33,6 @@ const LAST_STEP = STEP_LABELS.length - 1;
 const FIELD_STEP: Record<string, number> = {
   monthlyBill: 0, homeowner: 2, shade: 3, credit: 4, street: 5, city: 5, state: 5, zip: 5,
   firstName: 6, lastName: 6, phone: 6, email: 6, contactPreference: 6, consent: 6,
-};
-
-const newSubmissionId = () => {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
-  const b = crypto.getRandomValues(new Uint8Array(16));
-  b[6] = (b[6] & 0x0f) | 0x40;
-  b[8] = (b[8] & 0x3f) | 0x80;
-  const h = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 };
 
 type Lead = {
@@ -73,11 +64,6 @@ export function projectUtilityCost(monthlyBill: number) {
   const systemKw = (yearly / PRICE_PER_KWH) / KWH_PER_KW_YEAR;
   return { yearly, total, systemKw };
 }
-
-const track = (event: string, params: Record<string, unknown> = {}) => {
-  const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-  gtag?.('event', event, params);
-};
 
 export const SavingsFunnel = () => {
   const [step, setStep] = useState(0);
@@ -144,44 +130,38 @@ export const SavingsFunnel = () => {
     if (Object.keys(found).length === 0) next();
   };
 
+  // Go to the first step with a problem. An error no step can show gets the
+  // call-us message, so Submit never fails silently.
+  const showErrors = (found: Record<string, string>) => {
+    const fields = Object.keys(found);
+    const unknown = fields.some(f => !(f in FIELD_STEP));
+    setErrors(found);
+    setStatus(unknown ? 'error' : 'idle');
+    setStep(unknown ? LAST_STEP : Math.min(...fields.map(f => FIELD_STEP[f])));
+  };
+
   const submit = async () => {
     if (status === 'sending') return;
-    const found = validateLead({ ...lead, monthlyBill: bill });
-    setErrors(found);
-    if (Object.keys(found).length) return;
+    // The id is part of what validateLead checks, so it has to exist first.
     if (!submissionId.current) submissionId.current = newSubmissionId();
+    const found: Record<string, string> = { ...validateLead({ ...lead, monthlyBill: bill, submissionId: submissionId.current }) };
+    if (Object.keys(found).length) return showErrors(found);
+    setErrors({});
     setStatus('sending');
-    try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...lead,
-          monthlyBill: bill,
-          monthlyBillLabel: billLabel,
-          submissionId: submissionId.current,
-          attribution: readAttribution(),
-          pageUrl: window.location.href,
-          company,
-        }),
-      });
-      const json = await res.json().catch(() => null);
-      if (res.ok && json?.ok) {
-        track('generate_lead', { monthly_bill: bill, contact_preference: lead.contactPreference });
-        setTestSubmission(Boolean(json.test));
-        setStatus('done');
-        return;
-      }
-      if (res.status === 400 && json?.errors && Object.keys(json.errors).length) {
-        const fieldErrors: Record<string, string> = json.errors;
-        const steps = Object.keys(fieldErrors).map(f => FIELD_STEP[f] ?? LAST_STEP);
-        setErrors(fieldErrors);
-        setStatus('idle');
-        setStep(Math.min(...steps));
-        return;
-      }
-      setStatus('error');
-    } catch {
+    const result = await submitLead({
+      ...lead,
+      monthlyBill: bill,
+      monthlyBillLabel: billLabel,
+      submissionId: submissionId.current,
+      company,
+    });
+    if (result.outcome === 'sent') {
+      track('generate_lead', { monthly_bill: bill, contact_preference: lead.contactPreference });
+      setTestSubmission(result.test);
+      setStatus('done');
+    } else if (result.outcome === 'invalid') {
+      showErrors(result.errors);
+    } else {
       setStatus('error');
     }
   };

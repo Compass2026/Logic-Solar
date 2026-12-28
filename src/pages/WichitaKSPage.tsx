@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   MapPin, 
@@ -27,6 +27,9 @@ import {
   Compass,
   AlertTriangle
 } from 'lucide-react';
+import { ConsentBox, Honeypot, SendFailed } from '../components/LeadFormParts';
+import { formatPhone, requiredFields, splitName, validateLead } from '../lib/lead-core.js';
+import { newSubmissionId, submitLead, track } from '../lib/submit-lead';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { TrustStrip } from '../components/TrustStrip';
@@ -111,21 +114,64 @@ export const WichitaKSPage: React.FC = () => {
     propertyType: 'Residential',
     mountType: 'Roof Mount',
     batteryInterest: 'Yes',
-    utilityProvider: 'Evergy Kansas Central'
+    utilityProvider: 'Evergy Kansas Central',
+    consent: false,
+    consentAt: '',
   });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [company, setCompany] = useState(''); // honeypot, never shown
+  const [status, setStatus] = useState<'idle' | 'sending' | 'failed'>('idle');
+  // One id per submission, reused on every retry so the lead is never saved twice.
+  const submissionId = useRef('');
 
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData(prev => ({ ...prev, [name]: name === 'phone' ? formatPhone(value) : value }));
+    setErrors({});
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate submission / trigger confirmation state
-    setFormSubmitted(true);
+    if (status === 'sending') return;
+    if (!submissionId.current) submissionId.current = newSubmissionId();
+    const lead = {
+      form: 'wichita',
+      submissionId: submissionId.current,
+      ...splitName(formData.name),
+      phone: formData.phone,
+      email: formData.email,
+      street: formData.address,
+      monthlyBillLabel: formData.avgBill,
+      notes: [
+        `Property type: ${formData.propertyType}`,
+        `Mount interest: ${formData.mountType}`,
+        `Battery backup: ${formData.batteryInterest}`,
+        `Utility provider: ${formData.utilityProvider}`,
+      ].join('\n'),
+      consent: formData.consent,
+      consentAt: formData.consentAt,
+      company,
+    };
+    const found: Record<string, string> = { ...validateLead(lead, requiredFields(lead.form)) };
+    setErrors(found);
+    if (Object.keys(found).length) return;
+    setStatus('sending');
+    const result = await submitLead(lead);
+    if (result.outcome === 'sent') {
+      track('generate_lead', { form: lead.form });
+      setFormSubmitted(true);
+    } else if (result.outcome === 'invalid') {
+      setErrors(result.errors);
+      setStatus('idle');
+    } else {
+      setStatus('failed');
+    }
   };
+
+  const formErrors = Object.entries(errors).filter(([field]) => field !== 'consent')
+    .map(([field, message]) => (field === 'lastName' ? 'Enter your first and last name.' : message));
 
   // Canonical & Page Meta Data
   const canonicalUrl = "https://www.logic-solar.com/locations/kansas/wichita";
@@ -1481,11 +1527,21 @@ export const WichitaKSPage: React.FC = () => {
                     </div>
                   </div>
 
+                  <Honeypot value={company} onChange={setCompany} />
+                  <ConsentBox
+                    checked={formData.consent}
+                    error={errors.consent}
+                    onChange={consent => { setFormData(prev => ({ ...prev, ...consent })); setErrors({}); }}
+                  />
+                  {formErrors.length > 0 && <p role="alert" className="text-sm text-red-500 font-medium">{formErrors.join(' ')}</p>}
+                  {status === 'failed' && <SendFailed />}
+
                   <button 
                     type="submit"
-                    className="w-full py-4 bg-brand-gold text-brand-dark font-extrabold text-base rounded-xl shadow-lg hover:bg-amber-400 transition-colors flex items-center justify-center gap-2 mt-4"
+                    disabled={status === 'sending'}
+                    className="disabled:opacity-60 w-full py-4 bg-brand-gold text-brand-dark font-extrabold text-base rounded-xl shadow-lg hover:bg-amber-400 transition-colors flex items-center justify-center gap-2 mt-4"
                   >
-                    <span>Get My Free Solar Estimate</span>
+                    <span>{status === 'sending' ? 'Sending…' : 'Get My Free Solar Estimate'}</span>
                     <ArrowRight className="w-5 h-5" />
                   </button>
 

@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { SEO } from '../components/SEO';
 import { motion, AnimatePresence } from 'motion/react';
+import { ConsentBox, Honeypot, SendFailed } from '../components/LeadFormParts';
+import { formatPhone, requiredFields, validateLead } from '../lib/lead-core.js';
+import { newSubmissionId, submitLead, track } from '../lib/submit-lead';
 
 /* ═══════════════════════════════════════════════════════════
    Types & Constants
@@ -14,11 +17,13 @@ interface FormData {
   lastName: string;
   phone: string;
   address: string;
+  consent: boolean;
+  consentAt: string;
 }
 
 const INITIAL_DATA: FormData = {
   powerBill: '', roofShade: '', homeowner: '',
-  firstName: '', lastName: '', phone: '', address: '',
+  firstName: '', lastName: '', phone: '', address: '', consent: false, consentAt: '',
 };
 
 type View = 'intro' | 'funnel' | 'success';
@@ -51,6 +56,11 @@ export const SolarLanding: React.FC = () => {
   const [step, setStep] = useState(1);
   const [data, setData] = useState<FormData>(INITIAL_DATA);
   const [error, setError] = useState('');
+  const [company, setCompany] = useState(''); // honeypot, never shown
+  const [status, setStatus] = useState<'idle' | 'sending' | 'failed'>('idle');
+  const [consentError, setConsentError] = useState('');
+  // One id per submission, reused on every retry so the lead is never saved twice.
+  const submissionId = useRef('');
   const formRef = useRef<HTMLFormElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -84,35 +94,48 @@ export const SolarLanding: React.FC = () => {
     if (step > 1) setStep(s => s - 1);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const showErrors = (errors: Record<string, string>) => {
+    const { consent, ...rest } = errors;
+    setConsentError(consent || '');
+    setError(Object.values(rest).join(' '));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (step !== 4 || status === 'sending') return;
     if (!formRef.current?.checkValidity()) {
       formRef.current?.reportValidity();
       return;
     }
-    // ─────────────────────────────────────────────────────────
-    // 🔌 WEBHOOK / DATABASE CONNECTION POINT
-    //
-    // Option A — GoHighLevel Webhook:
-    // fetch('https://services.leadconnectorhq.com/hooks/YOUR_HOOK_ID', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify(data),
-    // });
-    //
-    // Option B — Zapier Webhook:
-    // fetch('https://hooks.zapier.com/hooks/catch/YOUR_ZAP_ID', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify(data),
-    // });
-    //
-    // Option C — Supabase Insert:
-    // const supabase = createClient(URL, KEY);
-    // await supabase.from('solar_leads').insert([data]);
-    // ─────────────────────────────────────────────────────────
-    console.log('Logic Solar Funnel Submission:', data);
-    setView('success');
+    if (!submissionId.current) submissionId.current = newSubmissionId();
+    const lead = {
+      form: 'solar-landing',
+      submissionId: submissionId.current,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      phone: data.phone,
+      street: data.address,
+      monthlyBillLabel: data.powerBill,
+      shade: data.roofShade,
+      homeowner: data.homeowner,
+      consent: data.consent,
+      consentAt: data.consentAt,
+      company,
+    };
+    const errors: Record<string, string> = { ...validateLead(lead, requiredFields(lead.form)) };
+    showErrors(errors);
+    if (Object.keys(errors).length) return;
+    setStatus('sending');
+    const result = await submitLead(lead);
+    if (result.outcome === 'sent') {
+      track('generate_lead', { form: lead.form });
+      setView('success');
+    } else if (result.outcome === 'invalid') {
+      showErrors(result.errors);
+      setStatus('idle');
+    } else {
+      setStatus('failed');
+    }
   };
 
   /* ── Transition config ── */
@@ -354,7 +377,7 @@ export const SolarLanding: React.FC = () => {
                             <input
                               type="tel" placeholder="Phone Number" required
                               value={data.phone}
-                              onChange={e => setData(p => ({ ...p, phone: e.target.value }))}
+                              onChange={e => setData(p => ({ ...p, phone: formatPhone(e.target.value) }))}
                               className="rounded-full bg-white/90 border border-gray-200 px-5 py-4 text-gray-900 font-medium placeholder:text-gray-400 focus:outline-none focus:border-yellow-500/85 focus:shadow-[0_0_0_4px_rgba(250,204,21,0.18)] transition-all sm:col-span-2"
                             />
                             <input
@@ -366,15 +389,25 @@ export const SolarLanding: React.FC = () => {
                           </div>
 
                           <div className="max-w-xl mx-auto">
+                            <Honeypot value={company} onChange={setCompany} />
+                            <div className="mt-4 px-1">
+                              <ConsentBox
+                                checked={data.consent}
+                                error={consentError}
+                                onChange={consent => { setData(p => ({ ...p, ...consent })); setConsentError(''); }}
+                              />
+                            </div>
+                            {status === 'failed' && <div className="mt-4"><SendFailed /></div>}
                             <button
                               type="submit"
-                              className="mt-5 w-full rounded-full bg-yellow-400 px-8 py-4.5 font-black text-gray-950 shadow-xl shadow-yellow-400/25 transition-all duration-300 hover:-translate-y-1 hover:bg-yellow-500 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-yellow-300/50 cursor-pointer text-[15px]"
+                              disabled={status === 'sending'}
+                              className="disabled:opacity-60 mt-5 w-full rounded-full bg-yellow-400 px-8 py-4.5 font-black text-gray-950 shadow-xl shadow-yellow-400/25 transition-all duration-300 hover:-translate-y-1 hover:bg-yellow-500 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-yellow-300/50 cursor-pointer text-[15px]"
                             >
-                              Get My Free Quote →
+                              {status === 'sending' ? 'Sending…' : 'Get My Free Quote →'}
                             </button>
 
                             <p className="mt-3 text-center text-xs text-gray-400">
-                              🔒 Your info is secure · By submitting you agree to be contacted by Logic Solar.
+                              🔒 Your info is secure
                             </p>
                           </div>
                         </motion.div>
