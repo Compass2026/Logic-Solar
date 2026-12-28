@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { PageHero } from '../components/PageHero';
 import { SEO } from '../components/SEO';
-import { Shield, Lock, FileText, Eye, UserCheck, Bell, MessageCircle, HelpCircle } from 'lucide-react';
+import { Shield, Lock, FileText, Eye, UserCheck, Bell, MessageCircle, HelpCircle, Smartphone } from 'lucide-react';
 
 export const Privacy = () => {
   const sections = [
@@ -19,47 +19,53 @@ export const Privacy = () => {
     {
       title: "3. Use of Your Information",
       icon: Shield,
-      content: "We may use the information we collect for the following purposes: To contact you regarding your inquiry about solar products or services. To provide quotes, schedule consultations, and manage customer relationships. To improve our Website, services, and user experience. To send promotional emails or text messages only to users who have opted in. To comply with legal obligations or enforce our Terms of Service."
+      content: "We may use the information we collect for the following purposes: To contact you regarding your inquiry about solar products or services. To provide quotes, schedule consultations, and manage customer relationships. To improve our Website, services, and user experience. To send emails or text messages only to people who have agreed to receive them. To comply with legal obligations or enforce our Terms of Service."
     },
     {
       title: "4. Sharing of Your Information",
       icon: Lock,
-      content: "We do not sell or rent your personal information. We may share your data with: Authorized employees and agents of Logic Solar LLC. Third-party service providers who help operate our website, CRM systems, or marketing tools. Government or legal authorities, if required by law."
+      content: "We do not sell or rent your personal information. We may share your data with: Authorized employees and agents of Logic Solar LLC. Third-party service providers who help operate our website, CRM systems, or marketing tools. Government or legal authorities, if required by law. None of the sharing described above includes text messaging opt-in data or consent. That information is not shared with any third party."
     },
     {
       title: "5. Opt-In and Communication",
       icon: MessageCircle,
-      content: "By submitting your information through our forms, you expressly opt in to receive communications from Logic Solar LLC via phone, email, or SMS. You can opt out at any time by following the unsubscribe instructions in our messages or by contacting us directly."
+      content: "When you fill out a form on our website, you can choose to be contacted by phone and text message by checking the consent box on that form. Your consent is not a condition of any purchase. You can withdraw it at any time by replying STOP to a text message, by asking to be placed on our Do Not Call list, or by contacting us."
     },
     {
-      title: "6. Data Security",
+      title: "6. Text Messages",
+      icon: Smartphone,
+      content: "If you agree to receive text messages from Logic Solar, we use your mobile number to text you about your request for a quote and about your solar or roofing project, such as appointment scheduling, project status, inspection and billing updates. Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP to opt out at any time. Logic Solar does not sell, rent or share your mobile number or your text message consent with third parties or affiliates for their marketing or promotional purposes."
+    },
+    {
+      title: "7. Data Security",
       icon: Shield,
       content: "We implement reasonable security measures to protect your personal information from unauthorized access, disclosure, or misuse. However, no method of transmission over the internet is 100% secure."
     },
     {
-      title: "7. Cookies and Tracking Technologies",
+      id: "cookies",
+      title: "8. Cookies and Tracking Technologies",
       icon: Bell,
       content: "We use cookies and similar tracking tools to enhance your browsing experience and analyze traffic. You can control cookie preferences through your browser settings."
     },
     {
-      title: "8. Your Rights and Choices",
+      title: "9. Your Rights and Choices",
       icon: UserCheck,
-      content: "You have the right to: Access the personal information we hold about you. Request corrections or deletions of your personal data. Withdraw your consent to communications at any time. To exercise these rights, please contact us at shane@logic-solar.com or call us at +1 (660) 216-9664"
+      content: "You have the right to: Access the personal information we hold about you. Request corrections or deletions of your personal data. Withdraw your consent to communications at any time. To exercise these rights, please contact us at sales@logic-solar.com or call us at (816) 300-5781"
     },
     {
-      title: "9. Children’s Privacy",
+      title: "10. Children’s Privacy",
       icon: Lock,
       content: "Our Website is not intended for children under 13 years of age. We do not knowingly collect personal information from children."
     },
     {
-      title: "10. Changes to This Privacy Policy",
+      title: "11. Changes to This Privacy Policy",
       icon: FileText,
       content: "We may update this Privacy Policy periodically. Any changes will be posted on this page with a revised “Last Updated” date."
     },
     {
-      title: "11. Contact Us",
+      title: "12. Contact Us",
       icon: HelpCircle,
-      content: "If you have any questions about this Privacy Policy, please contact us: Logic Solar LLC, 836 Elk Lane, Bonner Springs, KS 66012. Phone: +1 (660) 216-9664. Email: shane@logic-solar.com"
+      content: "If you have any questions about this Privacy Policy, please contact us: Logic Solar LLC, 836 Elk Lane, Bonner Springs, KS 66012. Phone: (816) 300-5781. Email: sales@logic-solar.com"
     }
   ];
 
@@ -71,7 +77,7 @@ export const Privacy = () => {
       />
       <PageHero 
         title={<>Privacy <br /><span className="text-brand-gold">Policy.</span></>}
-        subtitle="Last Updated: April 14, 2025"
+        subtitle="Last Updated: December 27, 2026"
         eyebrow="Trust & Security"
         backgroundImage="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2000"
       />
@@ -93,11 +99,12 @@ export const Privacy = () => {
               {sections.map((section, index) => (
                 <motion.div 
                   key={index}
+                  id={section.id}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.05 }}
                   viewport={{ once: true }}
-                  className="relative pl-12 md:pl-20 group"
+                  className="relative pl-12 md:pl-20 group scroll-mt-32"
                 >
                   <div className="absolute left-0 top-0 w-10 h-10 md:w-14 md:h-14 rounded-2xl bg-brand-gold/10 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-brand-dark transition-all duration-500">
                     <section.icon className="w-5 h-5 md:w-7 md:h-7" />

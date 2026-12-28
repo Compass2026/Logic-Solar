@@ -35,7 +35,7 @@ export const FAQ = () => {
         title={<>Clear Answers. <br /><span className="text-brand-gold">Zero Fluff.</span></>}
         subtitle="Everything you need to know about making the switch to clean, intelligent energy."
         eyebrow="FAQ"
-        backgroundImage="https://images.unsplash.com/photo-1454165833772-d996d4ad5004?auto=format&fit=crop&q=80&w=2000"
+        backgroundImage="/images/modern_suburban_home_with_solar_panels.jpg"
       />
 
       {/* FAQ Search/Categories Placeholder (Simple & Lightweight) */}

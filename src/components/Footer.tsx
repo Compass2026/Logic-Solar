@@ -144,7 +144,7 @@ export const Footer = () => {
           <div className="flex gap-8 text-xs text-white/40">
             <Link to="/privacy" className="hover:text-brand-gold">Privacy Policy</Link>
             <Link to="/terms" className="hover:text-brand-gold">Terms of Service</Link>
-            <a href="#" className="hover:text-brand-gold">Cookie Policy</a>
+            <Link to="/privacy#cookies" className="hover:text-brand-gold">Cookie Policy</Link>
           </div>
         </div>
       </div>

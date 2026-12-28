@@ -35,10 +35,12 @@ import { BlogPost } from './pages/BlogPost';
 
 // Scroll to top on route change
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
 };
 
@@ -52,6 +54,54 @@ const DynamicServicePage = () => {
   return <ServiceTemplate service={service} />;
 };
 
+// The main site's pages without the shell. scripts/prerender-pages.js renders
+// these on the server to put each page's real text in the raw HTML.
+export const MainRoutes = () => (
+  <Routes>
+    <Route path="/" element={<Home />} />
+    <Route path="/about" element={<About />} />
+    <Route path="/roofing" element={<RoofingHome />} />
+    
+    {/* Dynamic Service Routes */}
+    <Route path="/services/:slug" element={<DynamicServicePage />} />
+    
+    {/* Legacy/Static Service Pages if needed */}
+    <Route path="/services/incentives" element={<SolarIncentives />} />
+    <Route path="/services/how-it-works" element={<HowSolarWorks />} />
+    
+    {/* Dynamic Location Routes */}
+    <Route path="/locations/:stateId" element={<StatePage />} />
+    <Route path="/locations/kansas/wichita/:sub" element={<WichitaHubPage />} />
+    <Route path="/locations/:state/:city" element={<CityPage />} />
+    
+    <Route path="/financing" element={<Financing />} />
+    <Route path="/faq" element={<FAQ />} />
+    <Route path="/contact" element={<Contact />} />
+    <Route path="/privacy" element={<Privacy />} />
+
+    {/* Compass blog: approved articles from data/blog-posts.json */}
+    <Route path="/blog" element={<BlogIndex />} />
+    <Route path="/blog/:slug" element={<BlogPost />} />
+    <Route path="/terms" element={<Terms />} />
+
+    {/* Internal Utility Pages */}
+    <Route path="/adders" element={<AddersPage />} />
+    <Route path="/service" element={<ServiceRequestPage />} />
+    <Route path="/credit" element={<CreditApplicationPage />} />
+    <Route path="/credit-repair" element={<CreditRepairPage />} />
+    <Route path="/deal" element={<DealSubmissionPage />} />
+    <Route path="/roofdeal" element={<RoofDealSubmissionPage />} />
+    <Route path="/logins" element={<LoginsPage />} />
+    <Route path="/onboard" element={<OnboardingPage />} />
+    <Route path="/sitesurvey" element={<SiteSurveyPage />} />
+    <Route path="/thankyou" element={<ThankYouPage />} />
+    <Route path="/commercial" element={<CommercialPage />} />
+
+    {/* Fallback for unknown routes */}
+    <Route path="*" element={<Navigate to="/" replace />} />
+  </Routes>
+);
+
 // Layout wrapper for the main site (with Navbar, Footer, etc.)
 const MainSiteLayout = () => {
   return (
@@ -61,49 +111,7 @@ const MainSiteLayout = () => {
 
       <div className="flex-grow flex flex-col relative z-0">
         <div className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/roofing" element={<RoofingHome />} />
-            
-            {/* Dynamic Service Routes */}
-            <Route path="/services/:slug" element={<DynamicServicePage />} />
-            
-            {/* Legacy/Static Service Pages if needed */}
-            <Route path="/services/incentives" element={<SolarIncentives />} />
-            <Route path="/services/how-it-works" element={<HowSolarWorks />} />
-            
-            {/* Dynamic Location Routes */}
-            <Route path="/locations/:stateId" element={<StatePage />} />
-            <Route path="/locations/kansas/wichita/:sub" element={<WichitaHubPage />} />
-            <Route path="/locations/:state/:city" element={<CityPage />} />
-            
-            <Route path="/financing" element={<Financing />} />
-            <Route path="/faq" element={<FAQ />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy" element={<Privacy />} />
-
-            {/* Compass blog: approved articles from data/blog-posts.json */}
-            <Route path="/blog" element={<BlogIndex />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/terms" element={<Terms />} />
-
-            {/* Internal Utility Pages */}
-            <Route path="/adders" element={<AddersPage />} />
-            <Route path="/service" element={<ServiceRequestPage />} />
-            <Route path="/credit" element={<CreditApplicationPage />} />
-            <Route path="/credit-repair" element={<CreditRepairPage />} />
-            <Route path="/deal" element={<DealSubmissionPage />} />
-            <Route path="/roofdeal" element={<RoofDealSubmissionPage />} />
-            <Route path="/logins" element={<LoginsPage />} />
-            <Route path="/onboard" element={<OnboardingPage />} />
-            <Route path="/sitesurvey" element={<SiteSurveyPage />} />
-            <Route path="/thankyou" element={<ThankYouPage />} />
-            <Route path="/commercial" element={<CommercialPage />} />
-
-            {/* Fallback for unknown routes */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <MainRoutes />
         </div>
         <Footer />
       </div>

@@ -247,6 +247,7 @@ interface EquipmentStackCategory {
   badge: string;
   badgeClass: string;
   description: string;
+  note?: string;
   items: EquipmentSpec[];
 }
 
@@ -259,21 +260,39 @@ const EQUIPMENT_STACKS: EquipmentStackCategory[] = [
     description: 'High-efficiency Tier 1 baseline equipment stack',
     items: [
       {
-        id: 'phono440',
+        id: 'maxeon405',
         type: 'Modules',
-        model: 'Phono 420-440',
-        fullTitle: 'Phono Solar Draco PS440M8GF-18/VNHB 440W',
-        manufacturer: 'Phono Solar',
-        specSheetName: 'Phono Solar Draco Series N-TOPCon Mono 420-440W Datasheet',
-        specSheetUrl: 'https://us.phonosolar.com',
-        badge: 'N-TOPCon All-Black',
+        model: 'Maxeon 405W',
+        fullTitle: 'Maxeon 3 SPR-MAX3-405-BLK-R 405W',
+        manufacturer: 'Maxeon',
+        specSheetName: 'Maxeon 3 405-420W Datasheet',
+        specSheetUrl: '/specs/maxeon-3-405-420w.pdf',
+        badge: 'All-Black',
         specsSummary: {
-          powerOutput: '420 - 440 Watt (STC)',
-          efficiency: '22.53% Max Module Efficiency',
-          warranty: '15-Yr Product / 30-Yr Linear (0.4% annual)',
-          technology: 'N-TOPCon High Efficiency Mono Dual Glass (Bifacial >80%)',
-          dimensions: '1722 × 1134 × 30 mm (24.0 kg)',
-          certifications: 'BloombergNEF Tier 1, PVEL Top Performer 2023, IEC 61215/61730, UL 61730',
+          powerOutput: '405 Watt (STC), +5/-0% Tolerance',
+          efficiency: '21.4% Module Efficiency',
+          warranty: '40-Yr Product & Power with registration (otherwise 25-Yr)',
+          technology: '112-Cell Monocrystalline Maxeon Gen 3',
+          dimensions: '1812 × 1046 × 40 mm (21.2 kg)',
+          certifications: 'UL 61730',
+        },
+      },
+      {
+        id: 'seraphim440',
+        type: 'Modules',
+        model: 'Seraphim 440W',
+        fullTitle: 'Seraphim SRP-440-BTE-BG 440W Bifacial',
+        manufacturer: 'Seraphim',
+        specSheetName: 'Seraphim BTE-BG Series 435-460W Datasheet',
+        specSheetUrl: '/specs/seraphim-bte-bg-435-460w.pdf',
+        badge: 'TOPCon Bifacial',
+        specsSummary: {
+          powerOutput: '440 Watt (STC), 0/+4.99W Tolerance',
+          efficiency: '22.02% Module Efficiency',
+          warranty: '15-Yr Product / 30-Yr Linear (87.4% @ Yr 30)',
+          technology: 'TOPCon Bifacial (80% ±5%) Dual Glass, 96 Half-Cells, Black Frame',
+          dimensions: '1762 × 1134 × 30 mm (24.9 kg)',
+          certifications: '5400 Pa Front / 2400 Pa Back Load',
         },
       },
       {
@@ -283,7 +302,7 @@ const EQUIPMENT_STACKS: EquipmentStackCategory[] = [
         fullTitle: 'Enphase IQ8MC Microinverter',
         manufacturer: 'Enphase Energy',
         specSheetName: 'IQ8MC-72-M-US North America Datasheet',
-        specSheetUrl: 'https://enphase.com',
+        specSheetUrl: '/specs/enphase-iq8mc.pdf',
         badge: '330 VA Peak',
         specsSummary: {
           powerOutput: '330 VA Peak AC Output',
@@ -304,21 +323,21 @@ const EQUIPMENT_STACKS: EquipmentStackCategory[] = [
     description: 'Foreign Entity of Concern compliant supply chain stack',
     items: [
       {
-        id: 'mse435_feoc',
+        id: 'mission435_feoc',
         type: 'Modules',
-        model: 'MSE PERC 72 435',
-        fullTitle: 'Mission Solar MSE PERC 72 (MSE435SX9Z) 435W',
+        model: 'Mission 435W',
+        fullTitle: 'Mission Solar MSX N-Type 108HC (MSX10-435HN0B) 435W',
         manufacturer: 'Mission Solar Energy',
-        specSheetName: 'MSE PERC 72 425-435W Datasheet',
-        specSheetUrl: '/specs/mission-solar-mse-perc-72-435w.pdf',
-        badge: 'Made in USA',
+        specSheetName: 'Mission Solar N-Type 108HC 435-445W Datasheet',
+        specSheetUrl: '/specs/mission-solar-n-type-108hc-435w.pdf',
+        badge: 'N-Type TOPCon',
         specsSummary: {
-          powerOutput: '425 - 435 Watt (STC), -0/+3% Tolerance',
-          efficiency: '19.8% Module Efficiency (435W)',
-          warranty: '30-Yr Linear (0.58% annual Yr 2-30), 84.08% @ Yr 25',
-          technology: '72-Cell PERC Monocrystalline, 9 Busbar — San Antonio, TX',
-          dimensions: '2086 × 1054 × 40 mm (23.4 kg)',
-          certifications: 'UL 61730, IEC 61215/61730/61701, BAA Compliant',
+          powerOutput: '435 Watt (STC), 0/+3% Tolerance',
+          efficiency: '22.3% Module Efficiency',
+          warranty: '25-Yr Product / 30-Yr Linear (86% @ Yr 30)',
+          technology: 'N-Type TOPCon Monocrystalline, 108 Half-Cells',
+          dimensions: '1722 × 1134 × 35 mm (21.3 kg)',
+          certifications: 'UL 61730',
         },
       },
       {
@@ -328,7 +347,7 @@ const EQUIPMENT_STACKS: EquipmentStackCategory[] = [
         fullTitle: 'Enphase IQ8MC Microinverter',
         manufacturer: 'Enphase Energy',
         specSheetName: 'IQ8MC-72-M-US North America Datasheet',
-        specSheetUrl: 'https://enphase.com',
+        specSheetUrl: '/specs/enphase-iq8mc.pdf',
         badge: '330 VA Peak',
         specsSummary: {
           powerOutput: '330 VA Peak AC Output',
@@ -355,7 +374,7 @@ const EQUIPMENT_STACKS: EquipmentStackCategory[] = [
         fullTitle: 'Sirius PV ELNSM54M-HC-N 450W',
         manufacturer: 'Sirius PV / ELIN',
         specSheetName: 'Sirius 182mm N-Type Series Module Datasheet',
-        specSheetUrl: 'https://www.siriuspv.com',
+        specSheetUrl: '/specs/sirius-elnsm54m-hc-n-440-465w.pdf',
         badge: 'Domestic PV',
         specsSummary: {
           powerOutput: '450 Watt (STC)',
@@ -367,21 +386,20 @@ const EQUIPMENT_STACKS: EquipmentStackCategory[] = [
         },
       },
       {
-        id: 'iq8hc_dom',
+        id: 'iq9n_dom',
         type: 'Inverters',
-        model: 'IQ8HC',
-        fullTitle: 'Enphase IQ8HC-72-M-DOM-US',
+        model: 'IQ9N-A-US',
+        fullTitle: 'Enphase IQ9N-A-US Microinverter',
         manufacturer: 'Enphase Energy',
-        specSheetName: 'IQ8HC Domestic Content Bonus SKU Datasheet',
-        specSheetUrl: 'https://enphase.com',
-        badge: 'Domestic ITC Adder',
+        specSheetName: 'IQ9N Microinverters North America Datasheet',
+        specSheetUrl: '/specs/enphase-iq9n-a-us.pdf',
+        badge: '427 VA',
         specsSummary: {
-          powerOutput: '384 VA Peak AC Output',
-          efficiency: '97.0% CEC Weighted Efficiency',
-          warranty: '25-Year Industry-Leading Warranty',
-          technology: 'US-Assembled PCBA & Enclosure Microinverter',
+          powerOutput: '427 VA Max Continuous @ 240 V (405 VA @ 208 V)',
+          efficiency: '97.5% CEC Weighted Efficiency',
+          warranty: 'Up to 25-Year Warranty',
+          technology: 'Microinverter with Integrated MC4 Connectors, for 340-580W Modules',
           voltage: '240 VAC Split-Phase / 208 VAC Single-Phase',
-          certifications: 'IRA Domestic Content Eligible, UL 1741-SB',
         },
       },
     ],
@@ -392,6 +410,7 @@ const EQUIPMENT_STACKS: EquipmentStackCategory[] = [
     badge: 'SUNCHECK',
     badgeClass: 'eq-badge suncheck',
     description: 'Suncheck program equipment stack',
+    note: 'With a Fox battery, the inverter is built into the PowerQ.',
     items: [
       {
         id: 'astro455_suncheck',
@@ -409,6 +428,24 @@ const EQUIPMENT_STACKS: EquipmentStackCategory[] = [
           technology: 'n-type TOPCon 4.0 Zero-Busbar Bifacial Dual Glass, All-Black',
           dimensions: '1762 × 1134 × 30 mm (24.5 kg)',
           certifications: 'BloombergNEF Tier 1, 6000 Pa Front / 4000 Pa Back Load',
+        },
+      },
+      {
+        id: 'foxh1_suncheck',
+        type: 'Inverters',
+        model: 'Fox ESS H1',
+        fullTitle: 'Fox ESS H1 Split-Phase Hybrid Inverter (H1-3.8-US to H1-11.4-US)',
+        manufacturer: 'Fox ESS',
+        specSheetName: 'US Series H1 / AC1 Datasheet V4.2',
+        specSheetUrl: '/specs/fox-ess-h1-us.pdf',
+        badge: '3.8-11.4 kW',
+        specsSummary: {
+          powerOutput: '3.8 / 5.7 / 7.6 / 9.6 / 11.4 kW Rated Output',
+          efficiency: '97.0% CEC / 97.6% Max Efficiency',
+          warranty: '12.5-Year Warranty',
+          technology: 'Split-Phase Hybrid String Inverter, 2-3 MPPT, Type 4X Outdoor',
+          voltage: '120 / 240 VAC Split-Phase Backup',
+          certifications: 'UL 1741 SA/SB, IEEE 1547-2018, Rule 21',
         },
       },
       {
@@ -604,6 +641,9 @@ export const AddersPage = () => {
                     </button>
                   </div>
                 ))}
+                {stack.note && (
+                  <p style={{ fontSize: 11, color: '#64748b', margin: '0 0 10px' }}>{stack.note}</p>
+                )}
               </div>
 
               <div style={{ paddingTop: 10, borderTop: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyBetween: 'space-between', fontSize: 10, color: '#64748b' }}>

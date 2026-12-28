@@ -60,7 +60,7 @@ export function buildCityFaqs(city, stateData) {
   const state = stateData.name;
   const sunlightDays = stateData.sunlightDays ?? 200;
   const utilityFocus = stateData.utilityFocus ?? 'local utility net metering programs';
-  const stateIncentive = stateData.stateIncentive ?? 'the Federal Solar Investment Tax Credit (ITC)';
+  const stateIncentive = stateData.stateIncentive ?? 'state and local solar incentives';
 
   return [
     {
