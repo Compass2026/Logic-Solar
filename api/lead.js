@@ -74,7 +74,7 @@ export async function handleLead(body, { key, fetchImpl = fetch, wait = sleep, l
   }
 
   if (answer.status === 200 && answer.json && answer.json.ok === true) {
-    if (test) log.info('[lead] test submission accepted', { submission_id: intakeBody.submission_id, would: answer.json.would });
+    if (test) log.info('[lead] test submission accepted', { submission_id: intakeBody.submission_id, would: JSON.stringify(answer.json.would) });
     return { status: 200, json: { ok: true, test } };
   }
 

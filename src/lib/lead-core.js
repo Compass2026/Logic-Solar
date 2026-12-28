@@ -20,8 +20,8 @@ export const ATTRIBUTION_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'ut
 // anything else (including no form name) gets the homepage funnel's full list.
 const ALWAYS_REQUIRED = ['firstName', 'lastName', 'phone', 'consent', 'consentAt', 'submissionId'];
 export const FORM_FIELDS = {
-  'solar-landing': [...ALWAYS_REQUIRED],
-  wichita: [...ALWAYS_REQUIRED],
+  'solar-landing': [...ALWAYS_REQUIRED, 'street'],
+  wichita: [...ALWAYS_REQUIRED, 'email', 'street'],
 };
 export const requiredFields = (form) => (Object.hasOwn(FORM_FIELDS, String(form)) ? FORM_FIELDS[form] : null);
 
@@ -32,6 +32,12 @@ export const US_STATES = [
   'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD',
   'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY',
 ];
+
+// "Pat Lee Smith" -> first "Pat", last "Lee Smith", for forms with one name box.
+export const splitName = (v) => {
+  const [firstName = '', ...rest] = str(v).split(/\s+/);
+  return { firstName, lastName: rest.join(' ') };
+};
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 

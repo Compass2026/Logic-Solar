@@ -2,7 +2,7 @@
 // /api/lead route's handling of every intake answer (with a fake endpoint).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateLead, buildIntakeBody, formatPhone, CONSENT_TEXT } from '../src/lib/lead-core.js';
+import { validateLead, requiredFields, splitName, buildIntakeBody, formatPhone, CONSENT_TEXT } from '../src/lib/lead-core.js';
 import { handleLead, INTAKE_URL, INTAKE_TEST_MODE, cleanKey, keyFingerprint } from '../api/lead.js';
 
 const ID = '3f2b8c1e-9d4a-4c6b-8e2f-1a2b3c4d5e6f';
@@ -198,4 +198,43 @@ test('a 404 logs a key fingerprint (length + short hash), never the key', async 
   assert.ok(!logged.includes('secret-key-value'));
   assert.ok(logged.includes(keyFingerprint('secret-key-value').sha256_prefix));
   assert.equal(keyFingerprint('secret-key-value').length, 16);
+});
+
+const shortLead = (form, over = {}) => ({
+  form, submissionId: ID, firstName: 'Pat', lastName: 'Smith', phone: '(316) 555-0142', email: 'pat@example.com',
+  street: '123 Main St, Wichita, KS', monthlyBillLabel: '$150 - $300', notes: 'Property type: Residential',
+  consent: true, consentAt: '2026-10-20T15:04:05.000Z', ...over,
+});
+
+for (const form of ['solar-landing', 'wichita']) {
+  test(`${form}: its shorter lead reaches the intake, without the questions it does not ask`, async () => {
+    const fake = intake([200, { ok: true }]);
+    const r = await run(shortLead(form), fake);
+    assert.equal(r.status, 200);
+    const sent = fake.calls[0].body;
+    assert.equal(sent.address1, '123 Main St, Wichita, KS');
+    assert.equal(sent.monthly_bill, '$150 - $300');
+    assert.equal(sent.notes, 'Property type: Residential');
+    assert.equal(sent.consent.text, CONSENT_TEXT);
+    for (const key of ['postal_code', 'credit_score', 'contact_preference']) assert.ok(!(key in sent), key);
+  });
+
+  test(`${form}: without consent nothing is sent`, async () => {
+    const fake = intake([200, { ok: true }]);
+    const r = await run(shortLead(form, { consent: false, consentAt: '' }), fake);
+    assert.equal(r.status, 400);
+    assert.ok(r.json.errors.consent);
+    assert.equal(fake.calls.length, 0);
+  });
+}
+
+test('an unknown form name gets the full homepage checks', async () => {
+  for (const form of [undefined, 'nope', 'constructor']) assert.equal(requiredFields(form), null);
+  const r = await run(shortLead('nope'), intake([200, { ok: true }]));
+  assert.ok(r.json.errors.zip);
+});
+
+test('one name box splits into first and last name', () => {
+  assert.deepEqual(splitName('  Pat Lee  Smith '), { firstName: 'Pat', lastName: 'Lee Smith' });
+  assert.deepEqual(splitName('Pat'), { firstName: 'Pat', lastName: '' });
 });
