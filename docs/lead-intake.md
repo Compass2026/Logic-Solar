@@ -1,4 +1,16 @@
-# Homepage funnel → Logic lead intake
+# Lead forms → Logic lead intake
+
+Three forms send leads this way: the homepage funnel, the Wichita page
+(`src/pages/WichitaKSPage.tsx`) and `/solar-landing`
+(`src/pages/SolarLanding.tsx`). All use `submitLead` in
+`src/lib/submit-lead.ts` and show the same consent wording. The last two ask
+fewer questions: they send a `form` name, and `FORM_FIELDS` in
+`src/lib/lead-core.js` lists what each must have. Their address is one box,
+sent whole as `address1`. Answers go under the labels shown on that form.
+
+The Wichita form also sends `notes` (property type, mount, battery, utility).
+Logic accepts the request, but its test summary doesn't list `notes`, so assume
+those four answers aren't saved until Logic adds them.
 
 The homepage savings funnel (`src/components/SavingsFunnel.tsx`) posts each
 lead to our own `/api/lead` (`api/lead.js`). That route re-checks the answers
@@ -30,10 +42,10 @@ Built by `buildIntakeBody` in `src/lib/lead-core.js`:
 - `page_url`, and `utm_source` / `utm_medium` / `utm_campaign` / `utm_term` /
   `utm_content` / `gclid` / `fbclid` from the visitor's landing URL
   (`src/lib/attribution.ts`, kept for the visit). Missing ones are omitted.
-- `test: true` only while `INTAKE_TEST_MODE` in `api/lead.js` is `true` (it
-  is `false`: live since October 23, 2026, after Josh approved the flow).
+- `test: true` only on Vercel previews (`INTAKE_TEST_MODE` in `api/lead.js`).
   Logic answers test submissions with a `would` summary (logged) and saves
-  nothing; the thank-you step then shows "Test submission · not saved".
+  nothing; the homepage's thank-you step then shows "Test submission · not
+  saved". Every answer from `/api/lead` carries `X-Lead-Mode: test` or `live`.
 
 ## Answers
 
@@ -49,7 +61,8 @@ Logs are in Vercel → logic-solar → Logs, prefixed `[lead]`.
 
 ## Status
 
-Live on the homepage since October 23, 2026 (Josh approved the flow). The
-/contact page still uses the GoHighLevel form.
+The homepage flow launched October 23, 2026 (Josh approved it), but its Submit
+button sent nothing until the December 2026 fix: the lead was checked for a
+`submission_id` before one was made. The /contact page still uses the GoHighLevel form.
 
 Tests: `tests/lead.test.mjs` (`npm test`).

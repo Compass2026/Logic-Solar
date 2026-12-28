@@ -122,7 +122,7 @@ export const SolarLanding: React.FC = () => {
       consentAt: data.consentAt,
       company,
     };
-    const errors: Record<string, string> = validateLead(lead, requiredFields(lead.form));
+    const errors: Record<string, string> = { ...validateLead(lead, requiredFields(lead.form)) };
     showErrors(errors);
     if (Object.keys(errors).length) return;
     setStatus('sending');

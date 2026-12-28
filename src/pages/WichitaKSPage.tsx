@@ -154,7 +154,7 @@ export const WichitaKSPage: React.FC = () => {
       consentAt: formData.consentAt,
       company,
     };
-    const found: Record<string, string> = validateLead(lead, requiredFields(lead.form));
+    const found: Record<string, string> = { ...validateLead(lead, requiredFields(lead.form)) };
     setErrors(found);
     if (Object.keys(found).length) return;
     setStatus('sending');

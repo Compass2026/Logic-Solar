@@ -130,12 +130,23 @@ export const SavingsFunnel = () => {
     if (Object.keys(found).length === 0) next();
   };
 
+  // Go to the first step with a problem. An error no step can show gets the
+  // call-us message, so Submit never fails silently.
+  const showErrors = (found: Record<string, string>) => {
+    const fields = Object.keys(found);
+    const unknown = fields.some(f => !(f in FIELD_STEP));
+    setErrors(found);
+    setStatus(unknown ? 'error' : 'idle');
+    setStep(unknown ? LAST_STEP : Math.min(...fields.map(f => FIELD_STEP[f])));
+  };
+
   const submit = async () => {
     if (status === 'sending') return;
-    const found = validateLead({ ...lead, monthlyBill: bill });
-    setErrors(found);
-    if (Object.keys(found).length) return;
+    // The id is part of what validateLead checks, so it has to exist first.
     if (!submissionId.current) submissionId.current = newSubmissionId();
+    const found: Record<string, string> = { ...validateLead({ ...lead, monthlyBill: bill, submissionId: submissionId.current }) };
+    if (Object.keys(found).length) return showErrors(found);
+    setErrors({});
     setStatus('sending');
     const result = await submitLead({
       ...lead,
@@ -149,10 +160,7 @@ export const SavingsFunnel = () => {
       setTestSubmission(result.test);
       setStatus('done');
     } else if (result.outcome === 'invalid') {
-      const steps = Object.keys(result.errors).map(f => FIELD_STEP[f] ?? LAST_STEP);
-      setErrors(result.errors);
-      setStatus('idle');
-      setStep(Math.min(...steps));
+      showErrors(result.errors);
     } else {
       setStatus('error');
     }
