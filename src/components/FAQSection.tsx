@@ -20,7 +20,7 @@ export const FAQSection = () => {
             <div className="bg-gray-50 p-8 rounded-3xl border border-gray-100">
               <h4 className="text-xl font-bold mb-4">Need a direct answer?</h4>
               <p className="text-brand-dark/60 mb-6">Our solar consultants are available for a no-pressure conversation.</p>
-              <a href="tel:8005555555" className="text-brand-gold font-extrabold text-2xl hover:underline">
+              <a href={`tel:+1${siteData.contact.phone.replace(/\D/g, '')}`} className="text-brand-gold font-extrabold text-2xl hover:underline">
                 {siteData.contact.phone}
               </a>
             </div>

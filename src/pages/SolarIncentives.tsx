@@ -9,7 +9,7 @@ import { SEO } from '../components/SEO';
 
 export const SolarIncentives = () => {
   const faqItems = [
-    { question: "Is there still a federal solar tax credit?", answer: "The federal Investment Tax Credit (ITC) has been eliminated by the federal government and is no longer available. We recommend consulting a qualified tax professional to understand how this affects your situation." },
+    { question: "Is there still a federal solar tax credit?", answer: "The federal tax credit for homeowners who buy their own system ended after 2025. Businesses may still qualify for a federal credit. Please check with your tax advisor." },
     { question: "How do I claim solar incentives?", answer: "State and local incentives are typically claimed when you file your tax return or via your utility provider. Logic Solar provides all necessary documentation and equipment certifications to make this process seamless for your tax professional." },
     { question: "Do incentives apply to battery storage?", answer: "State and local incentive eligibility for battery storage varies by program. Contact us to learn what's currently available in your area." },
     { question: "Are there state-specific incentives?", answer: "Many states and local utility companies offer additional rebates or performance-based incentives. These vary significantly by location and program availability." }
@@ -23,7 +23,7 @@ export const SolarIncentives = () => {
       />
       <PageHero 
         title={<>Ownership <br /><span className="text-brand-gold">Accelerated.</span></>}
-        subtitle="Unlocking the financial logic of solar with federal tax credits, local rebates, and performance incentives."
+        subtitle="Unlocking the financial logic of solar with local rebates and performance incentives."
         eyebrow="Solar Incentives"
         backgroundImage="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=2000"
       />

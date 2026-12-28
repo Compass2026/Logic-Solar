@@ -14,6 +14,7 @@ import { buildCityMeta, buildStateMeta, dedicatedCityMeta, homeMeta } from '../s
 import { homeFaqs, faqClusters, buildCityFaqs } from '../src/data/faqs.js';
 import { WICHITA_HUB } from '../src/data/wichitaHub.js';
 import { loadBlogForBuild } from './blog-build.js';
+import { renderPageBodies } from './prerender-pages.js';
 import { blogPath, BLOG_INDEX_PATH, formatDate, heroHtml, renderBlocksHtml, tldrHtml, escapeHtml as escHtml } from '../src/content/compass-blog-core.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -206,7 +207,7 @@ push('/services/commercial', 'Commercial Solar Installation',
       'Strategic solar energy assets for businesses, providing custom engineering and ROI-focused installations.'),
   });
 push('/services/incentives', 'Solar Incentives & Tax Credits',
-  'Federal tax credits, state incentives, and utility rebates that lower the cost of going solar. See what applies in KS, MO, TX, OK, IL, and CO.',
+  'State incentives and utility rebates that lower the cost of going solar. See what applies in KS, MO, TX, OK, IL, and CO.',
   { crumb: 'Solar Incentives & Tax Credits' });
 push('/services/how-it-works', 'How Solar Works | From Sunlight to Savings',
   'How a solar energy system works: panels, inverters, batteries, net metering, and what to expect from design through installation with Logic Solar.',
@@ -443,6 +444,20 @@ const breadcrumbNode = (route) => {
   });
   return { '@type': 'BreadcrumbList', '@id': `${BASE_URL}${route}#breadcrumb`, itemListElement: items };
 };
+
+// The main pages carry the text their React page renders, so the raw HTML and
+// the live page can never drift apart.
+const SSR_ROUTES = [
+  '/about', '/services/installation', '/services/battery', '/services/commercial',
+  '/services/incentives', '/services/how-it-works', '/roofing', '/financing',
+  '/contact', '/privacy', '/terms',
+];
+const pageBodies = await renderPageBodies(SSR_ROUTES);
+for (const route of SSR_ROUTES) {
+  const page = routes.find((r) => r.route === route);
+  if (!page) throw new Error(`[prerender] no route entry for ${route}`);
+  page.body = pageBodies.get(route);
+}
 
 let written = 0;
 for (const r of routes) {

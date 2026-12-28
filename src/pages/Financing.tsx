@@ -18,7 +18,7 @@ export const Financing = () => {
         title={<>Affordable <br /><span className="text-brand-gold">By Logic.</span></>}
         subtitle="Solar is an investment, not an expense. Explore flexible pathways to own your energy and start saving from day one."
         eyebrow="Financing"
-        backgroundImage="https://images.unsplash.com/photo-1554224155-1696413575b8?auto=format&fit=crop&q=80&w=2000"
+        backgroundImage="/images/solar-incentives-math.jpg"
       />
 
       {/* Why Financing Matters */}

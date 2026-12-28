@@ -42,6 +42,7 @@ export const Privacy = () => {
       content: "We implement reasonable security measures to protect your personal information from unauthorized access, disclosure, or misuse. However, no method of transmission over the internet is 100% secure."
     },
     {
+      id: "cookies",
       title: "8. Cookies and Tracking Technologies",
       icon: Bell,
       content: "We use cookies and similar tracking tools to enhance your browsing experience and analyze traffic. You can control cookie preferences through your browser settings."
@@ -98,11 +99,12 @@ export const Privacy = () => {
               {sections.map((section, index) => (
                 <motion.div 
                   key={index}
+                  id={section.id}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.05 }}
                   viewport={{ once: true }}
-                  className="relative pl-12 md:pl-20 group"
+                  className="relative pl-12 md:pl-20 group scroll-mt-32"
                 >
                   <div className="absolute left-0 top-0 w-10 h-10 md:w-14 md:h-14 rounded-2xl bg-brand-gold/10 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-brand-dark transition-all duration-500">
                     <section.icon className="w-5 h-5 md:w-7 md:h-7" />

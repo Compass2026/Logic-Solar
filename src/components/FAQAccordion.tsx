@@ -45,7 +45,8 @@ export const FAQAccordion = ({ items, className }: FAQAccordionProps) => {
           </button>
           
           <AnimatePresence>
-            {openIndex === index && (
+            {/* Prerendering (no window) outputs every answer, not just the open one. */}
+            {(openIndex === index || typeof window === 'undefined') && (
               <motion.div
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
