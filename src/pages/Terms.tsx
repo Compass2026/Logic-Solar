@@ -17,7 +17,8 @@ import {
   Gavel, 
   RefreshCw, 
   HelpCircle,
-  Shield
+  Shield,
+  Smartphone
 } from 'lucide-react';
 
 export const Terms = () => {
@@ -45,52 +46,57 @@ export const Terms = () => {
     {
       title: "5. Opt-In Communications",
       icon: MessageSquare,
-      content: "By submitting a form or providing contact information, you consent to receiving communications from Logic Solar LLC regarding solar products, services, and promotions. You can opt out of these communications at any time by following the opt-out instructions in our emails or by contacting us directly."
+      content: "When you fill out a form on our website, you can choose to be contacted by Logic Solar by phone, email and text message about solar and roofing products and services. Your consent is not a condition of any purchase. You can opt out at any time by following the instructions in our emails, by replying STOP to a text message, or by contacting us."
     },
     {
-      title: "6. Pricing and Payments",
+      title: "6. Text Messaging Terms",
+      icon: Smartphone,
+      content: <>Logic Solar text messages: if you opt in, Logic Solar will text you about your request for a quote and about your solar or roofing project, such as appointment scheduling, project status, inspection and billing updates. Message frequency varies. Message and data rates may apply. For help, reply <strong>HELP</strong> or contact us at (816) 300-5781 or sales@logic-solar.com. To stop receiving texts, reply <strong>STOP</strong>. Carriers are not liable for any delayed or undelivered messages. See our Privacy Policy at <a href="https://www.logic-solar.com/privacy" className="text-brand-gold font-bold hover:underline break-words">https://www.logic-solar.com/privacy</a>.</>
+    },
+    {
+      title: "7. Pricing and Payments",
       icon: CreditCard,
       content: "Prices for services and products will be provided as part of a quote or consultation. Any payment terms, including deposit requirements and payment schedules, will be outlined in a separate agreement or contract specific to the service provided. All payments are due in accordance with the agreed-upon terms. Late payments may be subject to additional charges or fees as specified in the agreement."
     },
     {
-      title: "7. Intellectual Property",
+      title: "8. Intellectual Property",
       icon: Copyright,
       content: "All content on our Website, including text, graphics, logos, and images, is the property of Logic Solar LLC and is protected by intellectual property laws. You may not use, reproduce, or distribute any content from the Website without our express written permission."
     },
     {
-      title: "8. Limitation of Liability",
+      title: "9. Limitation of Liability",
       icon: AlertTriangle,
       content: "To the fullest extent permitted by law, Logic Solar LLC is not liable for any damages arising from your use of the Website or our services, including, but not limited to, any loss of data, revenue, or profits, or any indirect, incidental, or consequential damages. Our total liability will be limited to the amount paid by you for the specific service in question."
     },
     {
-      title: "9. Warranty Disclaimer",
+      title: "10. Warranty Disclaimer",
       icon: ShieldAlert,
       content: "Logic Solar LLC does not warrant that the services provided will meet your specific requirements or be uninterrupted or error-free. We make no representations or warranties of any kind, express or implied, regarding the operation of our services or the information, content, or materials included on the Website."
     },
     {
-      title: "10. Indemnification",
+      title: "11. Indemnification",
       icon: Scale,
       content: "You agree to indemnify and hold harmless Logic Solar LLC, its officers, employees, and agents from any claims, damages, or liabilities arising out of your use of the Website or services, including any violation of these Terms."
     },
     {
-      title: "11. Termination of Services",
+      title: "12. Termination of Services",
       icon: XCircle,
       content: "We may suspend or terminate your access to the Website and services at any time for any reason, including if you violate these Terms. You may also terminate your relationship with us by contacting us and discontinuing the use of our Website and services."
     },
     {
-      title: "12. Governing Law and Dispute Resolution",
+      title: "13. Governing Law and Dispute Resolution",
       icon: Gavel,
       content: "These Terms will be governed by and construed in accordance with the laws of the state of Kansas, without regard to its conflict of law principles. Any disputes arising under or in connection with these Terms shall be resolved in the courts located in Bonner Springs, Kansas."
     },
     {
-      title: "13. Changes to These Terms",
+      title: "14. Changes to These Terms",
       icon: RefreshCw,
       content: "We reserve the right to modify or update these Terms at any time. Any changes will be posted on this page with a revised “Last Updated” date. By continuing to use our Website or services, you agree to be bound by the updated Terms."
     },
     {
-      title: "14. Contact Us",
+      title: "15. Contact Us",
       icon: HelpCircle,
-      content: "If you have any questions or concerns about these Terms of Service, please contact us: Logic Solar LLC, 836 Elk Lane, Bonner Springs, KS 66012. Phone: +1 (660) 216-9664. Email: shane@logic-solar.com"
+      content: "If you have any questions or concerns about these Terms of Service, please contact us: Logic Solar LLC, 836 Elk Lane, Bonner Springs, KS 66012. Phone: (816) 300-5781. Email: sales@logic-solar.com"
     }
   ];
 
@@ -102,7 +108,7 @@ export const Terms = () => {
       />
       <PageHero 
         title={<>Terms of <br /><span className="text-brand-gold">Service.</span></>}
-        subtitle="Last Updated: April 14, 2025"
+        subtitle="Last Updated: December 27, 2026"
         eyebrow="Our Commitment"
         backgroundImage="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000"
       />
