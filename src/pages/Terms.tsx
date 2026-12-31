@@ -51,7 +51,7 @@ export const Terms = () => {
     {
       title: "6. Text Messaging Terms",
       icon: Smartphone,
-      content: <>Logic Solar text messages: if you opt in, Logic Solar will text you about your request for a quote and about your solar or roofing project, such as appointment scheduling, project status, inspection and billing updates. Message frequency varies. Message and data rates may apply. For help, reply <strong>HELP</strong> or contact us at (816) 300-5781 or sales@logic-solar.com. To stop receiving texts, reply <strong>STOP</strong>. Carriers are not liable for any delayed or undelivered messages. See our Privacy Policy at <a href="https://www.logic-solar.com/privacy" className="text-brand-gold font-bold hover:underline break-words">https://www.logic-solar.com/privacy</a>.</>
+      content: <>Logic Solar text messages: if you opt in, Logic Solar will text you about your request for a quote and about your solar or roofing project, such as appointment scheduling, project status, inspection and billing updates. Message frequency varies. Message and data rates may apply. For help, reply <strong>HELP</strong> or contact us at (816) 300-5781 or operations@logic-solar.com. To stop receiving texts, reply <strong>STOP</strong>. Carriers are not liable for any delayed or undelivered messages. See our Privacy Policy at <a href="https://www.logic-solar.com/privacy" className="text-brand-gold font-bold hover:underline break-words">https://www.logic-solar.com/privacy</a>.</>
     },
     {
       title: "7. Pricing and Payments",
@@ -96,7 +96,7 @@ export const Terms = () => {
     {
       title: "15. Contact Us",
       icon: HelpCircle,
-      content: "If you have any questions or concerns about these Terms of Service, please contact us: Logic Solar LLC, 836 Elk Lane, Bonner Springs, KS 66012. Phone: (816) 300-5781. Email: sales@logic-solar.com"
+      content: "If you have any questions or concerns about these Terms of Service, please contact us: Logic Solar LLC, 7300 W 110th St, Plaza 1, 7th Floor, Overland Park, KS 66210. Phone: (816) 300-5781. Email: operations@logic-solar.com"
     }
   ];
 
@@ -108,7 +108,7 @@ export const Terms = () => {
       />
       <PageHero 
         title={<>Terms of <br /><span className="text-brand-gold">Service.</span></>}
-        subtitle="Last Updated: December 27, 2026"
+        subtitle="Last Updated: December 30, 2026"
         eyebrow="Our Commitment"
         backgroundImage="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000"
       />

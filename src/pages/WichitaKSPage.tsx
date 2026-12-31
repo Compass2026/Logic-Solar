@@ -221,7 +221,7 @@ export const WichitaKSPage: React.FC = () => {
       "@type": "LocalBusiness",
       "name": "Logic Solar",
       "telephone": "(816) 300-5781",
-      "email": "sales@logic-solar.com",
+      "email": "operations@logic-solar.com",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "7300 W 110th St, Plaza 1, 7th Floor",
@@ -1324,8 +1324,8 @@ export const WichitaKSPage: React.FC = () => {
                   </div>
                   <div>
                     <div className="font-bold text-white">Email Address</div>
-                    <a href="mailto:sales@logic-solar.com" className="text-brand-gold hover:underline">
-                      sales@logic-solar.com
+                    <a href="mailto:operations@logic-solar.com" className="text-brand-gold hover:underline">
+                      operations@logic-solar.com
                     </a>
                   </div>
                 </div>
