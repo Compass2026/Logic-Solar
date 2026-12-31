@@ -18,6 +18,7 @@ export const siteData = {
         { name: "About Us", href: "/about" },
         { name: "Financing", href: "/financing" },
         { name: "FAQ", href: "/faq" },
+        { name: "Privacy Policy", href: "/privacy" },
       ]
     },
     { 

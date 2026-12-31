@@ -50,12 +50,12 @@ export const Privacy = () => {
     {
       title: "9. Your Rights and Choices",
       icon: UserCheck,
-      content: "You have the right to: Access the personal information we hold about you. Request corrections or deletions of your personal data. Withdraw your consent to communications at any time. To exercise these rights, please contact us at sales@logic-solar.com or call us at (816) 300-5781"
+      content: "You have the right to: Access the personal information we hold about you. Request corrections or deletions of your personal data. Withdraw your consent to communications at any time. To exercise these rights, please contact us at operations@logic-solar.com or call us at (816) 300-5781"
     },
     {
       title: "10. Children’s Privacy",
       icon: Lock,
-      content: "Our Website is not intended for children under 13 years of age. We do not knowingly collect personal information from children."
+      content: "Our Website is not intended for children under 18 years of age. We do not knowingly collect personal information from children."
     },
     {
       title: "11. Changes to This Privacy Policy",
@@ -65,7 +65,7 @@ export const Privacy = () => {
     {
       title: "12. Contact Us",
       icon: HelpCircle,
-      content: "If you have any questions about this Privacy Policy, please contact us: Logic Solar LLC, 7300 W 110th St, Plaza 1, 7th Floor, Overland Park, KS 66210. Phone: (816) 300-5781. Email: sales@logic-solar.com"
+      content: "If you have any questions about this Privacy Policy, please contact us: Logic Solar LLC, 7300 W 110th St, Plaza 1, 7th Floor, Overland Park, KS 66210. Phone: (816) 300-5781. Email: operations@logic-solar.com"
     }
   ];
 
@@ -77,7 +77,7 @@ export const Privacy = () => {
       />
       <PageHero 
         title={<>Privacy <br /><span className="text-brand-gold">Policy.</span></>}
-        subtitle="Last Updated: December 27, 2026"
+        subtitle="Last Updated: December 30, 2026"
         eyebrow="Trust & Security"
         backgroundImage="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2000"
       />
