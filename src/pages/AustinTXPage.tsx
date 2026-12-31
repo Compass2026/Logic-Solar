@@ -275,7 +275,7 @@ export function AustinTXPage() {
       "name": "Logic Solar",
       "url": "https://www.logic-solar.com",
       "telephone": "(816) 300-5781",
-      "email": "sales@logic-solar.com",
+      "email": "operations@logic-solar.com",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "7300 W 110th St, Plaza 1, 7th Floor",
@@ -1487,7 +1487,7 @@ export function AustinTXPage() {
 
                 <div className="flex items-center space-x-3">
                   <Mail className="w-5 h-5 text-brand-gold flex-shrink-0" />
-                  <a href="mailto:sales@logic-solar.com" className="hover:text-brand-gold transition-colors">sales@logic-solar.com</a>
+                  <a href="mailto:operations@logic-solar.com" className="hover:text-brand-gold transition-colors">operations@logic-solar.com</a>
                 </div>
               </div>
             </div>
